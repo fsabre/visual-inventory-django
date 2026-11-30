@@ -5,6 +5,36 @@ fetch this thing.
 
 You can fill your global physical storage with several sublocations, that will contain their own sublocations, etc.
 
+## Deployement
+
+Start by cloning the project.
+
+```bash
+git clone https://github.com/fsabre/visual-inventory-django.git
+cd visual-inventory-django/
+```
+
+Configure the environment variables by copying the default environment file.
+
+```bash
+cp .env.default .env
+```
+
+Edit the `.env` file and change the values, espacially the replace the `...` placeholders.
+
+Then, build and start the application using Docker Compose.
+
+```bash
+docker compose up -d
+```
+
+The admin dashboard will be available at http://localhost:8000/admin.
+You'll need a superuser account to use it, you can create one by running the following command:
+
+```bash
+docker compose exec -it backend /venv/bin/python manage.py createsuperuser
+```
+
 ## Run Locally
 
 Start by cloning the project.
