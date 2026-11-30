@@ -10,7 +10,7 @@ services:
      - "staticfiles:/staticfiles"
   
   frontend:
-    image: "caddy:2.11.9-alpine"
+    build: frontend
     restart: unless-stopped
     environment:
       - "APP_HOST=$HOST"

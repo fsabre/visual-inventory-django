@@ -3,5 +3,10 @@ http://{$APP_HOST}:8000 {
         root /var/www
         file_server
     }
+    redir /app /app/index.html
+    handle /app/* {
+        root /var/www
+        file_server
+    }
 	reverse_proxy backend:8000
 }
