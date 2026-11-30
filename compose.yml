@@ -6,7 +6,7 @@ services:
      - "SECRET_KEY=$DJANGO_SECRET_KEY"
      - "DEBUG=$DJANGO_DEBUG"
     volumes:
-     - "db_data:/app/src/db.sqlite3"
+     - "db_data:/app/data/"
      - "staticfiles:/staticfiles"
   
   frontend:
