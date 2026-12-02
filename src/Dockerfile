@@ -11,4 +11,4 @@ WORKDIR /app/src
 VOLUME /app/data
 EXPOSE 8000
 
-CMD ["/bin/sh", "-c", "/venv/bin/python manage.py migrate --noinput && /venv/bin/python manage.py collectstatic --noinput && /venv/bin/python manage.py runserver 0.0.0.0:8000"]
+CMD ["/bin/sh", "-c", "/venv/bin/python manage.py migrate --noinput && /venv/bin/python manage.py collectstatic --noinput && /venv/bin/gunicorn project.wsgi:application --bind 0.0.0.0:8000"]

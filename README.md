@@ -93,4 +93,5 @@ The user app will be available at http://localhost:5173/.
 
 ### Deployment
 
-- Include the project in a Docker image
+- Add an alternative configuration for development
+- Add HTTPS support
