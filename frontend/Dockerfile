@@ -1,4 +1,6 @@
 FROM node:26.13.1-alpine3.23 AS builder
+ARG BACKEND_URL
+ENV VITE_BACKEND_URL=${BACKEND_URL}
 WORKDIR /app
 
 COPY package.json package-lock.json .

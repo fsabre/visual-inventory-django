@@ -1,6 +1,6 @@
 import type {Category, Location} from "./models.ts";
 
-const URL = "http://localhost:8000/api";
+const URL = import.meta.env.VITE_BACKEND_URL;
 
 export async function getLocation(locationId: number, searchedLocationId: number): Promise<Location> {
     const querystring: string = searchedLocationId ? `?search=${searchedLocationId}` : "";

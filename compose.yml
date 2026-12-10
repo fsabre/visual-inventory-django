@@ -8,9 +8,12 @@ services:
     volumes:
      - "db_data:/app/data/"
      - "staticfiles:/staticfiles"
-  
+
   frontend:
-    build: frontend
+    build:
+      context: frontend
+      args:
+        - "BACKEND_URL=$BACKEND_URL"
     restart: unless-stopped
     environment:
       - "APP_HOST=$HOST"
