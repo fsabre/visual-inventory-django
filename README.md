@@ -35,6 +35,39 @@ You'll need a superuser account to use it, you can create one by running the fol
 docker compose exec -it backend /venv/bin/python manage.py createsuperuser
 ```
 
+## HTTPS
+
+By default, the application is served over HTTP on port 8000.
+
+Edit the Caddyfile and remove the `http://` prefix, then add a `tls` block inside the site:
+
+```bash
+- http://{$APP_HOST}:8000 {
++ {$APP_HOST}:8000 {
++     tls {
++         issuer acme {
++             dir https://ca.your-domain.lan:9000/acme/acme/directory
++             email your@email.com
++             trusted_roots /root/root-ca.crt
++         }
++     }   
+```
+
+If you are using Let's Encrypt instead of an internal CA, simply remove the `tls` block.
+
+Copy your CA root certificate (`root-ca.crt`) into the project folder, next to `compose.yml`.
+
+Edit the `compose.yml` to expose port 80 (for the ACME validation) and mount the certificate into the Caddy container:
+
+```bash
+services:
+  frontend:
+    volumes:
++     - ./root-ca.crt:/root/root-ca.crt:ro
+    ports:
++     - "80:80"
+```
+
 ## Run Locally
 
 Start by cloning the project.
